@@ -11,16 +11,21 @@ class User(BaseModel):
     email: str
     role: str
 
+#Get Users
 @app.get("/users")
 def get_users():
     db = get_connection();
-    cursor = db.cursor(dictionary=True)
-    sql = "select id, name, email, role from users"
-    cursor.execute(sql)
+    try:
+        cursor = db.cursor(dictionary=True)
+        sql = "select id, name, email, role from users"
+        cursor.execute(sql)
 
-    user = cursor.fetchall()
+        user = cursor.fetchall()
 
-    return user
+        return user
+
+    finally:
+        db.close()
 
 #Get By ID
 @app.get("/users/{id}")
