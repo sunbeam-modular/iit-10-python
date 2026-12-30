@@ -1,21 +1,21 @@
-import { useState } from 'react'
-import Person from './components/Person'
-import Header from './components/Header'
-import Footer from './components/Footer'
+import { useState } from "react";
+import Person from "./components/Person";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
 
 function App() {
   return (
     <div>
-      <Header/>
+      <Header />
       <main>
         <h1>Hello, React!</h1>
         <p>This is my very first react application.</p>
-        <hr/>
-        <Person/>
+        <hr />
+        <Person />
       </main>
-      <Footer/>
+      <Footer />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
