@@ -4,6 +4,7 @@ from database import get_connection
 from dotenv import load_dotenv
 from router import books
 from router import users
+from auth import authenticate, authorize_admin
 
 import os
 import uvicorn
@@ -23,6 +24,40 @@ async def database_middleware(request: Request, call_next):
     finally:
         db.close()
         print("Database connection returned to pool")
+
+# Authentication and Authorization Middleware
+@app.middleware("http")
+async def auth_middleware(request: Request, call_next):
+    path = request.url.path.rstrip("/")
+    method = request.method
+
+    # Public API - Sign In
+    if path == "/users/signin" and method == "POST":
+        return await call_next(request)
+
+    # Protected APIs
+
+    if (
+        path == "/users"
+        or path == "/books"
+    ):
+
+        # Authentication
+
+        response = authenticate(request)
+
+        if response is not None:
+            return response
+
+        # Authorization - User APIs
+
+        if path == "/users":
+            response = authorize_admin(request)
+
+            if response is not None:
+                return response
+
+    return await call_next(request)    
 
 # Register Routers
 app.include_router(books.router, prefix="/books")
